@@ -172,6 +172,13 @@ function linkObsidianWikiLinks(markdown: string): string {
         index += 2;
         continue;
       }
+      // Turndown escapes literal prose backslashes and backticks. Keep each escape pair intact
+      // so it cannot open inline code or math and hide later links.
+      if (inlineCodeTicks === 0 && (line.startsWith("\\\\", index) || line.startsWith("\\`", index))) {
+        result += line.slice(index, index + 2);
+        index += 2;
+        continue;
+      }
       result += line[index];
       index += 1;
     }
