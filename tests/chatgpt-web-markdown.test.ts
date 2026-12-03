@@ -168,6 +168,18 @@ test("converts Obsidian aliases and headings but preserves code examples and emb
   ].join("\n"));
 });
 
+test("escaped prose backslashes and backticks do not suppress later Obsidian links", () => {
+  expect(chatGptHtmlToMarkdown(
+    "<p>Type \\( to start math.</p><p>Press ` then open [[Notes/a]].</p><p>See [[Notes/b]].</p>",
+  )).toBe([
+    "Type \\\\( to start math.",
+    "",
+    "Press \\` then open [Notes/a](<Notes/a.md>).",
+    "",
+    "See [Notes/b](<Notes/b.md>).",
+  ].join("\n"));
+});
+
 test("preserves standalone Codex plan markers in paragraphs and list continuations", () => {
   expect(chatGptHtmlToMarkdown([
     "<p>&lt;proposed_plan&gt;</p>",
